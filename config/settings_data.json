@@ -1,0 +1,22 @@
+{
+  "current": "main",
+  "presets": [
+    "main"
+  ],
+  "settings": {
+    "primary_color": "#FFB6C1",
+    "accent_color": "#7E0524",
+    "button_start_color": "#A22842",
+    "button_end_color": "#7E0524",
+    "background_color": "#FFF1F5",
+    "surface_color": "#FFFFFF",
+    "text_color": "#3A1F2B",
+    "heading_color": "#2F0F18",
+    "heading_font": "playfair_display",
+    "body_font": "inter",
+    "body_font_size": 16,
+    "heading_line_height": 1.2,
+    "enable_sticky_header": true,
+    "enable_section_animations": true
+  }
+}

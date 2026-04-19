@@ -1,0 +1,28 @@
+<section class="page-template" data-fade>
+  <div class="page-template__inner">
+    <article class="page-template__content">
+      <header>
+        <h1>{{ page.title }}</h1>
+      </header>
+      <div class="page-template__body">{{ page.content }}</div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .page-template__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .page-template__content h1 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+  }
+
+  .page-template__body {
+    line-height: 1.85;
+    color: rgba(58, 31, 43, 0.86);
+  }
+</style>

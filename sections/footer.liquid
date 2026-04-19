@@ -1,0 +1,148 @@
+<footer class="footer" data-fade>
+  <div class="footer__grid">
+    <div class="footer__column footer__newsletter">
+      <h3>{{ section.settings.newsletter_heading }}</h3>
+      <form action="/contact#contact_form" method="post" class="footer__newsletter-form">
+        <input type="email" name="contact[email]" placeholder="Enter your email" aria-label="Email" />
+        <button type="submit" class="button-primary">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer__column footer__social">
+      <h4>{{ section.settings.social_heading }}</h4>
+      <div class="footer__social-links">
+        {% for block in section.blocks %}
+          <a href="{{ block.settings.url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="footer__column footer__payments">
+      <h4>{{ section.settings.payments_heading }}</h4>
+      <div class="footer__payment-icons">
+        {% if section.settings.payment_method_text != blank %}
+          <span>{{ section.settings.payment_method_text }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: rgba(126, 5, 36, 0.04);
+    padding: 3rem 1.5rem 4.5rem;
+  }
+
+  .footer__grid {
+    max-width: 1340px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__column h3,
+  .footer__column h4 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .footer__newsletter-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .footer__newsletter-form input {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(126, 5, 36, 0.12);
+    background: #fff;
+  }
+
+  .footer__social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .footer__social-links a {
+    color: var(--text);
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .footer__social-links a:hover {
+    color: var(--accent);
+    border-color: rgba(126, 5, 36, 0.18);
+  }
+
+  .footer__payment-icons span {
+    display: inline-block;
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 182, 193, 0.22);
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter Heading",
+      "default": "Stay in the Velvet Loop"
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Social Icons Heading",
+      "default": "Follow Us"
+    },
+    {
+      "type": "text",
+      "id": "payments_heading",
+      "label": "Payment Methods Heading",
+      "default": "Payment Methods"
+    },
+    {
+      "type": "text",
+      "id": "payment_method_text",
+      "label": "Payment Methods Text",
+      "default": "Apple Pay, Visa, Mastercard, PayPal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "social",
+      "name": "Social Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Instagram"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL",
+          "default": "https://www.instagram.com"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Footer",
+      "category": "Footer"
+    }
+  ]
+}
+{% endschema %}

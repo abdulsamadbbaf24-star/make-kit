@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar"
+    },
+    "header": {
+      "type": "header"
+    },
+    "hero-parallax": {
+      "type": "hero-parallax"
+    },
+    "trust-badges": {
+      "type": "trust-badges"
+    },
+    "featured-collection": {
+      "type": "featured-collection"
+    },
+    "footer": {
+      "type": "footer"
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "hero-parallax",
+    "trust-badges",
+    "featured-collection",
+    "footer"
+  ]
+}

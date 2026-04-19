@@ -1,0 +1,96 @@
+<section class="cart-template" data-fade>
+  <div class="cart-template__container">
+    <h1>Your Cart</h1>
+
+    {% if cart.item_count > 0 %}
+      <form action="/cart" method="post" class="cart-template__form">
+        <table class="cart-template__table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cart.items %}
+              <tr>
+                <td>
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                </td>
+                <td>
+                  <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" class="cart-template__quantity" />
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="cart-template__actions">
+          <button type="submit" class="button-primary">Update Cart</button>
+          <a href="/checkout" class="button-primary">Checkout</a>
+        </div>
+      </form>
+
+      <div class="cart-template__summary">
+        <span>Subtotal</span>
+        <strong>{{ cart.total_price | money }}</strong>
+      </div>
+    {% else %}
+      <div class="cart-template__empty">
+        <p>Your cart is currently empty.</p>
+        <a href="/collections/all" class="button-primary">Browse Products</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .cart-template__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .cart-template__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+
+  .cart-template__table th,
+  .cart-template__table td {
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid rgba(126, 5, 36, 0.1);
+    text-align: left;
+  }
+
+  .cart-template__quantity {
+    width: 72px;
+    padding: 0.75rem;
+    border-radius: 14px;
+    border: 1px solid rgba(126, 5, 36, 0.16);
+  }
+
+  .cart-template__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .cart-template__summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 24px;
+    box-shadow: 0 20px 45px rgba(126, 5, 36, 0.06);
+  }
+
+  .cart-template__empty {
+    text-align: center;
+    padding: 4rem 0;
+  }
+</style>

@@ -1,0 +1,172 @@
+<section class="featured-collection" data-fade>
+  <div class="featured-collection__header">
+    <h2>{{ section.settings.heading }}</h2>
+    {% if section.settings.collection != blank %}
+      {% assign featured_collection = collections[section.settings.collection] %}
+      {% if featured_collection != nil and featured_collection.products_count > 0 %}
+        <a class="button-primary" href="{{ featured_collection.url }}">View Collection</a>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="product-grid">
+    {% if featured_collection != nil %}
+      {% for product in featured_collection.products limit: section.settings.products_to_show %}
+        <article class="product-card">
+          <a href="{{ product.url }}" class="product-card__link">
+            <div class="product-card__image-wrap">
+              <img src="{{ product.featured_image | img_url: '720x720' }}" alt="{{ product.title }}" class="primary-image" />
+              {% if section.settings.show_secondary_image and product.images.size > 1 %}
+                <img src="{{ product.images[1] | img_url: '720x720' }}" alt="{{ product.title }} alternate view" class="secondary-image" />
+              {% endif %}
+            </div>
+            <div class="product-card__copy">
+              <span class="product-card__vendor">{{ product.vendor }}</span>
+              <h3>{{ product.title }}</h3>
+              <span class="product-card__price">{{ product.price | money }}</span>
+            </div>
+          </a>
+          {% if section.settings.enable_quick_add %}
+            <form method="post" action="/cart/add" class="product-card__quick-add">
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
+              <button type="submit" class="button-primary">Quick Add</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="featured-collection__empty">Choose a collection to display featured products.</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .featured-collection {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+
+  .featured-collection__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .featured-collection__header h2 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+
+  .product-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .product-card {
+    display: grid;
+    gap: 1rem;
+    background: var(--surface);
+    border-radius: 28px;
+    padding: 1.25rem;
+    box-shadow: 0 20px 45px rgba(126, 5, 36, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 55px rgba(126, 5, 36, 0.14);
+  }
+
+  .product-card__image-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .product-card__image-wrap img {
+    width: 100%;
+    display: block;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .secondary-image {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+  }
+
+  .product-card__link:hover .secondary-image {
+    opacity: 1;
+  }
+
+  .product-card__copy h3 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .product-card__vendor {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(58, 31, 43, 0.74);
+  }
+
+  .product-card__price {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .product-card__quick-add {
+    margin-top: 0.5rem;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Secondary Image on Hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable Quick Add",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection",
+      "category": "Products"
+    }
+  ]
+}
+{% endschema %}

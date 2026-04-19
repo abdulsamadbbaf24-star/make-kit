@@ -1,0 +1,108 @@
+[
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary Light Pink",
+        "default": "#FFB6C1"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Velvet Maroon",
+        "default": "#7E0524"
+      },
+      {
+        "type": "color",
+        "id": "button_start_color",
+        "label": "Button Gradient Start",
+        "default": "#A22842"
+      },
+      {
+        "type": "color",
+        "id": "button_end_color",
+        "label": "Button Gradient End",
+        "default": "#7E0524"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Page Background Color",
+        "default": "#FFF1F5"
+      },
+      {
+        "type": "color",
+        "id": "surface_color",
+        "label": "Surface / Card Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Body Text Color",
+        "default": "#3A1F2B"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Color",
+        "default": "#2F0F18"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading Font",
+        "default": "playfair_display"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body Font",
+        "default": "inter"
+      },
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "label": "Base Body Font Size",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "heading_line_height",
+        "label": "Heading Line Height",
+        "min": 1.1,
+        "max": 1.8,
+        "step": 0.1,
+        "default": 1.2
+      }
+    ]
+  },
+  {
+    "name": "Theme Settings",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_sticky_header",
+        "label": "Enable Sticky Header",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_section_animations",
+        "label": "Enable Section Animations",
+        "default": true
+      }
+    ]
+  }
+]

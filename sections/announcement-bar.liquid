@@ -1,0 +1,71 @@
+<section class="announcement-bar" style="background: {{ section.settings.background_color }}; color: {{ section.settings.text_color }};" data-fade>
+  <div class="announcement-bar__ticker">
+    <a href="{{ section.settings.link }}" class="announcement-bar__copy">
+      {{ section.settings.text }}
+    </a>
+  </div>
+</section>
+
+<style>
+  .announcement-bar {
+    overflow: hidden;
+    position: relative;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+
+  .announcement-bar__ticker {
+    display: inline-block;
+    animation: ticker 18s linear infinite;
+    white-space: nowrap;
+  }
+
+  .announcement-bar__copy {
+    color: inherit;
+    font-weight: 600;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(100%); }
+    to { transform: translateX(-100%); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "Free shipping on orders over $150 — Luxury delivery included"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link URL",
+      "default": "#"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#FFEEF4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#7E0524"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Bar",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

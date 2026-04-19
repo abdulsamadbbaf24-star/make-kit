@@ -1,0 +1,82 @@
+<section class="product-template" data-fade>
+  {% if product %}
+    <div class="product-template__grid">
+      <div class="product-template__gallery">
+        {% if product.images.size > 0 %}
+          <img src="{{ product.featured_image | img_url: '1200x' }}" alt="{{ product.title }}" />
+        {% endif %}
+      </div>
+
+      <div class="product-template__details">
+        <span class="product-template__vendor">{{ product.vendor }}</span>
+        <h1>{{ product.title }}</h1>
+        <div class="product-template__price">{{ product.price | money }}</div>
+        <div class="product-template__description">{{ product.description }}</div>
+
+        <form method="post" action="/cart/add" class="product-template__form">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" />
+          <button type="submit" class="button-primary">Add to cart</button>
+        </form>
+      </div>
+    </div>
+  {% else %}
+    <div class="product-template__empty">
+      <h2>Product not found</h2>
+      <p>Return to the shop to continue browsing our velvet collection.</p>
+      <a href="/collections/all" class="button-primary">Browse Products</a>
+    </div>
+  {% endif %}
+</section>
+
+<style>
+  .product-template__grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    padding: 4rem 1.5rem 5rem;
+  }
+
+  .product-template__gallery img {
+    width: 100%;
+    border-radius: 32px;
+    box-shadow: 0 24px 70px rgba(126, 5, 36, 0.08);
+  }
+
+  .product-template__vendor {
+    display: block;
+    margin-bottom: 1rem;
+    color: rgba(58, 31, 43, 0.7);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+
+  .product-template__details h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.75rem, 4vw, 4.5rem);
+  }
+
+  .product-template__price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .product-template__description {
+    margin-bottom: 2rem;
+    line-height: 1.85;
+    color: rgba(58, 31, 43, 0.82);
+  }
+
+  .product-template__form {
+    display: inline-flex;
+  }
+
+  .product-template__empty {
+    text-align: center;
+    padding: 4rem 1.5rem;
+  }
+</style>

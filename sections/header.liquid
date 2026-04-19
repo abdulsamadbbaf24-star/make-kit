@@ -1,0 +1,119 @@
+<header class="header" data-fade>
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="{{ shop.url }}">
+        {% if section.settings.logo != blank %}
+          <img src="{{ section.settings.logo | img_url: 'medium' }}" alt="{{ shop.name }} logo" />
+        {% else %}
+          <span>{{ shop.name }}</span>
+        {% endif %}
+      </a>
+    </div>
+    <nav class="header__nav">
+      {% if section.settings.menu != blank %}
+        {% for link in linklists[section.settings.menu].links %}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {% endfor %}
+      {% endif %}
+    </nav>
+    {% if section.settings.enable_search %}
+      <form class="header__search" action="/search" method="get">
+        <input type="search" name="q" placeholder="Search luxury goods" aria-label="Search" />
+      </form>
+    {% endif %}
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 12px 30px rgba(126, 5, 36, 0.08);
+  }
+
+  .header__inner {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .header__logo img {
+    max-height: 48px;
+  }
+
+  .header__logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header__nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .header__nav a {
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .header__nav a:hover {
+    color: var(--accent);
+  }
+
+  .header__search input {
+    border: 1px solid rgba(126, 5, 36, 0.14);
+    background: rgba(255, 255, 255, 0.88);
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    width: 220px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .header__search input:focus {
+    outline: none;
+    border-color: rgba(126, 5, 36, 0.34);
+    box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.15);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Upload"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu Selection"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable Search",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky Header",
+      "category": "Header"
+    }
+  ]
+}
+{% endschema %}

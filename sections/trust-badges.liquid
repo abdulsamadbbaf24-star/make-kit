@@ -1,0 +1,92 @@
+<section class="trust-badges" data-fade>
+  <div class="trust-badges__wrap">
+    {% for block in section.blocks %}
+      <article class="trust-badge">
+        {% if block.settings.icon != blank %}
+          <img src="{{ block.settings.icon | img_url: 'compact' }}" alt="{{ block.settings.title }} icon" />
+        {% endif %}
+        <h3>{{ block.settings.title }}</h3>
+        <p>{{ block.settings.text }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .trust-badges__wrap {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .trust-badge {
+    padding: 2rem;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 24px 60px rgba(126, 5, 36, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    text-align: center;
+  }
+
+  .trust-badge:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 70px rgba(126, 5, 36, 0.16);
+  }
+
+  .trust-badge img {
+    max-width: 56px;
+    margin-bottom: 1rem;
+  }
+
+  .trust-badge h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .trust-badge p {
+    margin: 0;
+    line-height: 1.8;
+    color: rgba(58, 31, 43, 0.82);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Trust Badges",
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Secure Payment"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Encrypted checkout for complete peace of mind."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Trust Badges",
+      "category": "Content"
+    }
+  ]
+}
+{% endschema %}
